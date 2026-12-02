@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash
+ 页面：项目首页（导航页）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安立方 · 应急防灾科普交互页面</title>
+  <link rel="stylesheet" href="css/zhang_index.css" />
+</head>
+<body>
+  <canvas id="zhang_canvas" class="zhang_canvas"></canvas>
+  <div class="zhang_glow" aria-hidden="true"></div>
+
+  <div class="zhang_wrap">
+    <header class="zhang_header">
+      <div class="zhang_brand">
+        <span class="zhang_brand_mark" aria-hidden="true">安</span>
+        <div class="zhang_brand_text">
+          <h1 class="zhang_title">安立方</h1>
+          <p class="zhang_subtitle">应急防灾科普交互页面</p>
+        </div>
+      </div>
+      <span class="zhang_tag">项目类别 · 自选</span>
+    </header>
+
+    <main class="zhang_main">
+      <section class="zhang_profile" aria-label="个人信息">
+        <div class="zhang_profile_item">
+          <span class="zhang_profile_label">姓名</span>
+          <span class="zhang_profile_value">张圆圆</span>
+        </div>
+        <div class="zhang_profile_item">
+          <span class="zhang_profile_label">学号</span>
+          <span class="zhang_profile_value">24001010526</span>
+        </div>
+        <div class="zhang_profile_item">
+          <span class="zhang_profile_label">项目名称</span>
+          <span class="zhang_profile_value">安立方 · 应急防灾科普交互页面</span>
+        </div>
+        <div class="zhang_profile_item">
+          <span class="zhang_profile_label">项目类别</span>
+          <span class="zhang_profile_value">自选</span>
+        </div>
+      </section>
+
+      <section class="zhang_nav" aria-label="页面导航">
+        <div class="zhang_nav_head">
+          <h2 class="zhang_nav_title">页面导航</h2>
+          <span class="zhang_nav_count">已完成页面 <strong id="zhang_page_count">1</strong> 个</span>
+        </div>
+
+        <div class="zhang_nav_grid">
+          <a class="zhang_nav_card" href="index.html">
+            <span class="zhang_nav_index">01</span>
+            <h3 class="zhang_nav_name">首页</h3>
+            <p class="zhang_nav_desc">项目总览与页面入口，含 Canvas 粒子背景动画</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <p class="zhang_nav_tip">后续完成的页面会在此追加超链接入口（文件名含 detail 的详情页除外）。</p>
+      </section>
+    </main>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_meta">张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span class="zhang_status" id="zhang_api_status">
+        <i class="zhang_status_dot" aria-hidden="true"></i>接口检测中…
+      </span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_index.js"></script>
+</body>
+</html>
