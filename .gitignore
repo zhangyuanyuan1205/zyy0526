@@ -19,3 +19,6 @@ Thumbs.db
 
 # 构建产物
 dist/
+
+# Trae 生成产物
+.trae-html-share-packages/
