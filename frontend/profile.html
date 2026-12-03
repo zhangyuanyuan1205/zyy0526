@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：我的（账号信息 / 安立方指数 / 收藏 / 管理端入口 / 快捷入口）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_common.css" />
+  <link rel="stylesheet" href="css/zhang_profile.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_page">
+    <header class="zhang_site_head">
+      <a class="zhang_logo" href="index.html">
+        <span class="zhang_logo_mark">安</span>
+        <span class="zhang_logo_text">
+          <span class="zhang_logo_name">安立方</span>
+          <span class="zhang_logo_sub">应急防灾科普交互页面</span>
+        </span>
+      </a>
+      <nav class="zhang_nav_links">
+        <a href="index.html">首页</a>
+        <a href="list.html">科普</a>
+        <a href="news.html">资讯</a>
+        <a href="gallery.html">图文</a>
+        <a href="preparedness.html">应急准备</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="zhang_head_user" id="zhang_head_user"></div>
+    </header>
+
+    <main class="zhang_main">
+      <section class="zhang_hero">
+        <span class="zhang_tag">个人中心 · MY PROFILE</span>
+        <h1 class="zhang_hero_title">我的应急档案</h1>
+        <p class="zhang_hero_sub">账号信息、安立方指数、科普收藏与后台入口集中在这里。指数由物资储备、知识掌握、路线熟悉、演练参与、信息更新五个维度加权得出。</p>
+      </section>
+
+      <div class="zhang_profile_layout">
+        <div class="zhang_profile_col">
+          <!-- 用户信息卡 -->
+          <section class="zhang_card zhang_profile_user" id="zhang_profile_user">
+            <p class="zhang_state" id="zhang_user_state">正在加载账号信息…</p>
+          </section>
+
+          <!-- 安立方指数 -->
+          <section class="zhang_card zhang_profile_index">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">安立方指数</h2>
+              <a class="zhang_section_meta" href="preparedness.html">去提升</a>
+            </div>
+
+            <div class="zhang_profile_ring_wrap">
+              <svg class="zhang_profile_ring" viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="zhang_profile_ring_track" cx="80" cy="80" r="62"></circle>
+                <circle class="zhang_profile_ring_bar" id="zhang_ring_bar" cx="80" cy="80" r="62" transform="rotate(-90 80 80)"></circle>
+              </svg>
+              <div class="zhang_profile_ring_text">
+                <strong id="zhang_ring_score">--</strong>
+                <span id="zhang_ring_level">待测算</span>
+              </div>
+            </div>
+
+            <div class="zhang_profile_dims" id="zhang_dims">
+              <p class="zhang_state" id="zhang_dims_state">正在计算各维度得分…</p>
+            </div>
+
+            <div class="zhang_profile_suggest_wrap">
+              <h3 class="zhang_profile_subtitle">短板建议</h3>
+              <ul class="zhang_profile_suggest" id="zhang_suggest">
+                <li>正在分析你的应急短板…</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <div class="zhang_profile_col">
+          <!-- 收藏列表 -->
+          <section class="zhang_card zhang_profile_fav_block">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">我的收藏</h2>
+              <span class="zhang_section_meta" id="zhang_fav_meta">本地保存，最多 30 条</span>
+            </div>
+            <div class="zhang_profile_favs" id="zhang_favs">
+              <p class="zhang_state">正在读取收藏…</p>
+            </div>
+          </section>
+
+          <!-- 管理端入口 -->
+          <section class="zhang_card" id="zhang_admin_card">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">管理端</h2>
+              <span class="zhang_section_meta">仅管理员可见</span>
+            </div>
+            <p class="zhang_state" id="zhang_admin_state">正在校验账号权限…</p>
+          </section>
+
+          <!-- 快捷入口 -->
+          <section class="zhang_card">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">快捷入口</h2>
+              <span class="zhang_section_meta">常用页面</span>
+            </div>
+            <div class="zhang_profile_quick">
+              <a class="zhang_btn zhang_btn_primary" href="preparedness.html">去应急准备页</a>
+              <a class="zhang_btn" href="list.html">去看科普列表</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="zhang_site_footer">
+      <span>张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span id="zhang_footer_user">未登录</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_profile.js"></script>
+</body>
+</html>

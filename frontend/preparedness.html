@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：应急准备（AI 物资参谋 / 我的准备清单 / 安全路线与预警 / 防灾小测验）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>应急准备 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_common.css" />
+  <link rel="stylesheet" href="css/zhang_preparedness.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_page">
+    <header class="zhang_site_head">
+      <a class="zhang_logo" href="index.html">
+        <span class="zhang_logo_mark">安</span>
+        <span class="zhang_logo_text">
+          <span class="zhang_logo_name">安立方</span>
+          <span class="zhang_logo_sub">应急防灾科普交互页面</span>
+        </span>
+      </a>
+      <nav class="zhang_nav_links">
+        <a href="index.html">首页</a>
+        <a href="list.html">科普</a>
+        <a href="news.html">资讯</a>
+        <a href="gallery.html">图文</a>
+        <a href="preparedness.html">应急准备</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="zhang_head_user" id="zhang_head_user"></div>
+    </header>
+
+    <main class="zhang_main">
+      <section class="zhang_hero">
+        <span class="zhang_tag">应急准备 · PREPAREDNESS</span>
+        <h1 class="zhang_hero_title">把"知道"变成"准备好"</h1>
+        <p class="zhang_hero_sub">
+          让 AI 按家庭人数、成员构成与所在地区灾种生成物资清单，逐项勾选家庭准备，标记疏散路线并完成防灾小测验。
+          每一次操作都会实时计入你的安立方指数。
+        </p>
+      </section>
+
+      <div class="zhang_prep_layout">
+        <div class="zhang_prep_main">
+          <!-- 模块 A：AI 物资参谋 -->
+          <section class="zhang_card zhang_prep_block">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">AI 物资参谋</h2>
+              <span class="zhang_section_meta">POST /api/ai/checklist</span>
+            </div>
+
+            <form class="zhang_form" id="zhang_ai_form" novalidate>
+              <div class="zhang_field_row">
+                <div class="zhang_field">
+                  <label class="zhang_field_label" for="zhang_people">家庭人数（1-10 人）</label>
+                  <input id="zhang_people" name="people" type="number" min="1" max="10" step="1" value="3" />
+                </div>
+                <div class="zhang_field">
+                  <label class="zhang_field_label" for="zhang_disaster">主要灾种</label>
+                  <select id="zhang_disaster" name="disaster">
+                    <option value="地震">地震</option>
+                    <option value="火灾">火灾</option>
+                    <option value="洪涝">洪涝</option>
+                    <option value="台风">台风</option>
+                    <option value="暴雨">暴雨</option>
+                    <option value="燃气泄漏">燃气泄漏</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="zhang_field">
+                <span class="zhang_field_label">家庭成员（可多选）</span>
+                <div class="zhang_prep_members">
+                  <label class="zhang_prep_member"><input type="checkbox" name="zhang_member" value="老人" /><span>老人</span></label>
+                  <label class="zhang_prep_member"><input type="checkbox" name="zhang_member" value="儿童" /><span>儿童</span></label>
+                  <label class="zhang_prep_member"><input type="checkbox" name="zhang_member" value="孕妇" /><span>孕妇</span></label>
+                  <label class="zhang_prep_member"><input type="checkbox" name="zhang_member" value="行动不便者" /><span>行动不便者</span></label>
+                  <label class="zhang_prep_member"><input type="checkbox" name="zhang_member" value="宠物" /><span>宠物</span></label>
+                </div>
+              </div>
+
+              <div class="zhang_row">
+                <button class="zhang_btn zhang_btn_primary" id="zhang_ai_submit" type="submit">生成清单</button>
+                <span class="zhang_prep_hint" id="zhang_ai_status">按家庭情况生成 8-12 条物资建议</span>
+              </div>
+            </form>
+
+            <div class="zhang_alert zhang_alert_info" id="zhang_ai_alert" hidden></div>
+            <p class="zhang_state" id="zhang_ai_state">尚未生成清单，填写家庭情况后点击「生成清单」。</p>
+            <div class="zhang_prep_list" id="zhang_ai_list"></div>
+            <div class="zhang_prep_actions" id="zhang_ai_actions" hidden>
+              <button class="zhang_btn zhang_btn_cyan" id="zhang_ai_apply" type="button">一键加入我的准备</button>
+              <span class="zhang_prep_hint">将饮用水、食品、急救包、应急手电四项标记为已准备</span>
+            </div>
+          </section>
+
+          <!-- 模块 D：防灾小测验 -->
+          <section class="zhang_card zhang_prep_block">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">防灾小测验</h2>
+              <span class="zhang_section_meta">POST /api/user/drill</span>
+            </div>
+            <p class="zhang_card_text">3 道单选题，答对越多知识掌握得分越高。答题前需登录，成绩会写入演练记录。</p>
+
+            <form class="zhang_form" id="zhang_drill_form" novalidate>
+              <div class="zhang_prep_quiz" id="zhang_quiz"></div>
+              <div class="zhang_row">
+                <button class="zhang_btn zhang_btn_primary" id="zhang_drill_submit" type="submit">提交答卷</button>
+                <span class="zhang_prep_hint">需登录后提交，得分实时计入安立方指数</span>
+              </div>
+              <div class="zhang_alert" id="zhang_drill_result" hidden></div>
+            </form>
+          </section>
+        </div>
+
+        <aside class="zhang_prep_side">
+          <!-- 安立方指数 -->
+          <section class="zhang_card zhang_prep_index">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">安立方指数</h2>
+              <a class="zhang_section_meta" href="profile.html">查看明细</a>
+            </div>
+            <div class="zhang_prep_score">
+              <strong id="zhang_score">--</strong>
+              <span>/ 100</span>
+            </div>
+            <div class="zhang_row">
+              <span class="zhang_chip" id="zhang_level">待测算</span>
+              <span class="zhang_prep_hint" id="zhang_drill_meta">尚未完成小测验</span>
+            </div>
+            <p class="zhang_card_text" id="zhang_index_desc">已完成物资 0 / 4 项，路线与预警状态待更新。</p>
+          </section>
+
+          <!-- 模块 B：我的准备清单 -->
+          <section class="zhang_card zhang_prep_block">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">我的准备清单</h2>
+              <span class="zhang_section_meta" id="zhang_check_meta">0 / 4 项</span>
+            </div>
+            <div class="zhang_prep_checks">
+              <label class="zhang_prep_check">
+                <input type="checkbox" id="zhang_check_water" data-key="water" />
+                <span class="zhang_prep_check_body">
+                  <strong>饮用水</strong>
+                  <small>每人每天 3 升，至少备足 3 天</small>
+                </span>
+              </label>
+              <label class="zhang_prep_check">
+                <input type="checkbox" id="zhang_check_food" data-key="food" />
+                <span class="zhang_prep_check_body">
+                  <strong>食品</strong>
+                  <small>免烹调的压缩饼干、罐头与能量棒</small>
+                </span>
+              </label>
+              <label class="zhang_prep_check">
+                <input type="checkbox" id="zhang_check_kit" data-key="kit" />
+                <span class="zhang_prep_check_body">
+                  <strong>急救包</strong>
+                  <small>止血带、创可贴、碘伏与常用药</small>
+                </span>
+              </label>
+              <label class="zhang_prep_check">
+                <input type="checkbox" id="zhang_check_flashlight" data-key="flashlight" />
+                <span class="zhang_prep_check_body">
+                  <strong>应急手电</strong>
+                  <small>手电筒与备用电池，兼具求救信号</small>
+                </span>
+              </label>
+            </div>
+            <p class="zhang_prep_hint">勾选即时保存，无需手动提交。</p>
+          </section>
+
+          <!-- 模块 C：安全路线与预警 -->
+          <section class="zhang_card zhang_prep_block">
+            <div class="zhang_section_head">
+              <h2 class="zhang_section_title">安全路线与预警</h2>
+              <span class="zhang_section_meta">路线熟悉 20 分</span>
+            </div>
+            <div class="zhang_prep_routes">
+              <button class="zhang_btn zhang_btn_small" id="zhang_route_marked_btn" type="button" data-key="route_marked">标记家庭疏散路线</button>
+              <button class="zhang_btn zhang_btn_small" id="zhang_route_viewed_btn" type="button" data-key="route_viewed">仅浏览路线</button>
+              <button class="zhang_btn zhang_btn_small zhang_btn_cyan" id="zhang_alert_read_btn" type="button" data-key="alert_read">查看最新预警</button>
+            </div>
+            <div class="zhang_prep_route_status" id="zhang_route_status">
+              <div class="zhang_prep_route_row"><span class="zhang_dot zhang_dot_off" aria-hidden="true"></span><span>疏散路线</span><strong>待完成</strong></div>
+              <div class="zhang_prep_route_row"><span class="zhang_dot zhang_dot_off" aria-hidden="true"></span><span>预警信息</span><strong>待查看</strong></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="zhang_site_footer">
+      <span>张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span id="zhang_footer_user">未登录</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_preparedness.js"></script>
+</body>
+</html>

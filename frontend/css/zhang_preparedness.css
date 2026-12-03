@@ -1,0 +1,343 @@
+/*
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 应急准备页样式：双栏布局、AI 清单网格、准备勾选项、路线状态、防灾小测验
+*/
+
+/* ===== 页面骨架 ===== */
+.zhang_hero .zhang_tag {
+  align-self: flex-start;
+}
+
+.zhang_prep_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.zhang_prep_main,
+.zhang_prep_side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.zhang_prep_block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: zhang_rise 0.55s ease both;
+}
+
+.zhang_prep_hint {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--zhang_ink_dim);
+}
+
+/* ===== 成员多选 ===== */
+.zhang_prep_members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zhang_prep_member {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--zhang_line);
+  font-size: 13px;
+  color: var(--zhang_ink_dim);
+  background: var(--zhang_surface);
+  cursor: pointer;
+  transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.zhang_prep_member input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--zhang_accent);
+  cursor: pointer;
+}
+
+.zhang_prep_member:hover {
+  color: var(--zhang_ink);
+  border-color: rgba(255, 180, 84, 0.4);
+}
+
+.zhang_prep_member:has(input:checked) {
+  color: var(--zhang_accent);
+  border-color: rgba(255, 180, 84, 0.45);
+  background: var(--zhang_accent_soft);
+}
+
+/* ===== 清单操作区 ===== */
+.zhang_prep_actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(46, 230, 197, 0.32);
+  background: rgba(46, 230, 197, 0.05);
+}
+
+/* ===== AI 清单卡片网格 ===== */
+.zhang_prep_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  gap: 14px;
+}
+
+.zhang_prep_item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--zhang_line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  transition: transform 0.26s ease, border-color 0.26s ease;
+}
+
+.zhang_prep_item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 180, 84, 0.42);
+}
+
+.zhang_prep_item .zhang_chip {
+  align-self: flex-start;
+}
+
+.zhang_prep_item_name {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.zhang_prep_item_reason {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--zhang_ink_dim);
+}
+
+/* ===== 指数卡 ===== */
+.zhang_prep_index {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background:
+    radial-gradient(320px 180px at 100% 0%, rgba(255, 180, 84, 0.16), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+}
+
+.zhang_prep_score {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.zhang_prep_score strong {
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--zhang_accent);
+}
+
+.zhang_prep_score span {
+  font-size: 13px;
+  color: var(--zhang_ink_dim);
+}
+
+/* ===== 准备勾选项 ===== */
+.zhang_prep_checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zhang_prep_check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--zhang_line);
+  background: rgba(6, 14, 26, 0.45);
+  cursor: pointer;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.zhang_prep_check:hover {
+  transform: translateX(2px);
+  border-color: rgba(255, 180, 84, 0.35);
+}
+
+.zhang_prep_check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--zhang_cyan);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.zhang_prep_check_body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.zhang_prep_check_body strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--zhang_ink);
+}
+
+.zhang_prep_check_body small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_prep_check:has(input:checked) {
+  border-color: rgba(46, 230, 197, 0.4);
+  background: rgba(46, 230, 197, 0.07);
+}
+
+.zhang_prep_check:has(input:checked) .zhang_prep_check_body strong {
+  color: var(--zhang_cyan);
+}
+
+/* ===== 路线与预警 ===== */
+.zhang_prep_routes {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.zhang_prep_route_status {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--zhang_line);
+  background: rgba(6, 14, 26, 0.45);
+}
+
+.zhang_prep_route_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_prep_route_row strong {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_prep_route_row.zhang_is_done strong {
+  color: var(--zhang_cyan);
+}
+
+.zhang_prep_route_row.zhang_is_done .zhang_dot {
+  background: var(--zhang_cyan);
+}
+
+/* ===== 防灾小测验 ===== */
+.zhang_prep_quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.zhang_quiz_item {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--zhang_line);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.zhang_quiz_q {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.zhang_quiz_options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.zhang_quiz_option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--zhang_line);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--zhang_ink_dim);
+  background: rgba(6, 14, 26, 0.5);
+  cursor: pointer;
+  transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.zhang_quiz_option:hover {
+  color: var(--zhang_ink);
+  border-color: rgba(46, 230, 197, 0.4);
+}
+
+.zhang_quiz_option input {
+  margin-top: 2px;
+  accent-color: var(--zhang_cyan);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.zhang_quiz_option:has(input:checked) {
+  color: var(--zhang_cyan);
+  border-color: rgba(46, 230, 197, 0.45);
+  background: rgba(46, 230, 197, 0.1);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 1000px) {
+  .zhang_prep_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .zhang_quiz_options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhang_prep_block,
+  .zhang_prep_item,
+  .zhang_prep_check,
+  .zhang_quiz_option,
+  .zhang_prep_member {
+    animation: none;
+    transition: none;
+  }
+}

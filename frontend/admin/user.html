@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：后台管理 - 用户管理（搜索 / 分页 / 新增 / 编辑 / 删除）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户管理 · 安立方管理端</title>
+  <link rel="stylesheet" href="../fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="../css/zhang_common.css" />
+  <link rel="stylesheet" href="../css/zhang_admin.css" />
+</head>
+<body class="zhang_admin_body">
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_admin_layout">
+    <aside class="zhang_admin_side">
+      <a class="zhang_admin_brand" href="index.html">
+        <span class="zhang_admin_brand_mark" aria-hidden="true">安</span>
+        <span class="zhang_admin_brand_text">
+          <span class="zhang_admin_brand_name">安立方 · 管理端</span>
+          <span class="zhang_admin_brand_sub">ADMIN CONSOLE</span>
+        </span>
+      </a>
+
+      <nav class="zhang_admin_menu" id="zhang_admin_menu">
+        <a href="index.html"><span class="zhang_iconfont zhang_icon_pulse" aria-hidden="true"></span>仪表盘</a>
+        <a href="news.html"><span class="zhang_iconfont zhang_icon_news" aria-hidden="true"></span>资讯管理</a>
+        <a href="guide.html"><span class="zhang_iconfont zhang_icon_shield" aria-hidden="true"></span>科普管理</a>
+        <a href="user.html"><span class="zhang_iconfont zhang_icon_home" aria-hidden="true"></span>用户管理</a>
+        <div class="zhang_admin_menu_sep" aria-hidden="true"></div>
+        <a href="../index.html"><span class="zhang_iconfont zhang_icon_back" aria-hidden="true"></span>返回前台</a>
+      </nav>
+
+      <div class="zhang_admin_side_user" id="zhang_admin_side_user"></div>
+    </aside>
+
+    <main class="zhang_admin_main">
+      <header class="zhang_admin_topbar">
+        <div>
+          <h1 class="zhang_admin_title">用户管理</h1>
+          <p class="zhang_admin_sub">维护 <code>zhang_user</code> 表中的注册账号，可调整角色与启用状态。</p>
+        </div>
+        <button class="zhang_btn zhang_btn_small zhang_btn_primary" type="button" id="zhang_user_add">+ 新增用户</button>
+      </header>
+
+      <section class="zhang_card" aria-label="用户列表">
+        <div class="zhang_admin_toolbar">
+          <form class="zhang_admin_search" id="zhang_user_search_form">
+            <input id="zhang_user_kw" type="search" placeholder="搜索用户名 / 昵称 / 手机号" autocomplete="off" />
+            <button class="zhang_btn zhang_btn_small zhang_btn_cyan" type="submit">搜索</button>
+          </form>
+          <span class="zhang_admin_meta" id="zhang_user_meta">正在加载…</span>
+        </div>
+
+        <div class="zhang_table_wrap zhang_admin_table_gap">
+          <table class="zhang_table zhang_admin_table_wide">
+            <thead>
+              <tr>
+                <th class="zhang_admin_col_id">ID</th>
+                <th class="zhang_admin_col_user">用户名</th>
+                <th>昵称</th>
+                <th class="zhang_admin_col_phone">手机号</th>
+                <th class="zhang_admin_col_role">角色</th>
+                <th class="zhang_admin_col_status">状态</th>
+                <th class="zhang_admin_col_time">注册时间</th>
+                <th class="zhang_admin_col_time">最近登录</th>
+                <th class="zhang_admin_col_ops">操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhang_user_body">
+              <tr><td colspan="9" class="zhang_admin_table_loading">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="zhang_pager" id="zhang_user_pager"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="zhang_modal_mask" id="zhang_user_modal">
+    <div class="zhang_modal zhang_admin_modal" role="dialog" aria-modal="true" aria-labelledby="zhang_user_modal_title">
+      <div class="zhang_modal_head">
+        <h2 class="zhang_modal_title" id="zhang_user_modal_title">新增用户</h2>
+        <button class="zhang_modal_close" type="button" data-zhang-close="zhang_user_modal" aria-label="关闭">×</button>
+      </div>
+
+      <form class="zhang_form" id="zhang_user_form" novalidate>
+        <div class="zhang_admin_form_grid">
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_user_username">用户名 *</label>
+            <input id="zhang_user_username" type="text" maxlength="20" autocomplete="off" placeholder="字母开头，4-20 位字母 / 数字 / 下划线" />
+            <span class="zhang_field_hint" id="zhang_user_username_hint">新增后用户名不可修改</span>
+            <span class="zhang_field_error" id="zhang_user_username_error"></span>
+          </div>
+
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_user_nickname">昵称</label>
+            <input id="zhang_user_nickname" type="text" maxlength="32" placeholder="留空则与用户名一致" />
+            <span class="zhang_field_error" id="zhang_user_nickname_error"></span>
+          </div>
+
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_user_phone">手机号</label>
+            <input id="zhang_user_phone" type="tel" maxlength="11" placeholder="选填，11 位手机号" />
+            <span class="zhang_field_error" id="zhang_user_phone_error"></span>
+          </div>
+
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_user_role">角色 *</label>
+            <select id="zhang_user_role">
+              <option value="user">普通用户</option>
+              <option value="admin">管理员</option>
+            </select>
+            <span class="zhang_field_error" id="zhang_user_role_error"></span>
+          </div>
+
+          <div class="zhang_field" id="zhang_user_status_field" hidden>
+            <label class="zhang_field_label" for="zhang_user_status">状态</label>
+            <select id="zhang_user_status">
+              <option value="1">启用</option>
+              <option value="0">禁用</option>
+            </select>
+            <span class="zhang_field_error" id="zhang_user_status_error"></span>
+          </div>
+
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_user_password">密码</label>
+            <input id="zhang_user_password" type="password" maxlength="20" autocomplete="new-password" placeholder="6-20 位" />
+            <span class="zhang_field_hint" id="zhang_user_password_hint">新增用户必须设置密码；编辑时留空表示不修改</span>
+            <span class="zhang_field_error" id="zhang_user_password_error"></span>
+          </div>
+        </div>
+
+        <div class="zhang_modal_actions">
+          <button class="zhang_btn zhang_btn_small zhang_btn_ghost" type="button" data-zhang-close="zhang_user_modal">取消</button>
+          <button class="zhang_btn zhang_btn_small zhang_btn_primary" type="submit" id="zhang_user_save">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/zhang_common.js"></script>
+  <script src="../js/zhang_admin.js"></script>
+  <script src="../js/zhang_admin_user.js"></script>
+</body>
+</html>

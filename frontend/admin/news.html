@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：后台管理 - 资讯管理（搜索 / 分页 / 新增 / 编辑 / 删除）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>资讯管理 · 安立方管理端</title>
+  <link rel="stylesheet" href="../fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="../css/zhang_common.css" />
+  <link rel="stylesheet" href="../css/zhang_admin.css" />
+</head>
+<body class="zhang_admin_body">
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_admin_layout">
+    <aside class="zhang_admin_side">
+      <a class="zhang_admin_brand" href="index.html">
+        <span class="zhang_admin_brand_mark" aria-hidden="true">安</span>
+        <span class="zhang_admin_brand_text">
+          <span class="zhang_admin_brand_name">安立方 · 管理端</span>
+          <span class="zhang_admin_brand_sub">ADMIN CONSOLE</span>
+        </span>
+      </a>
+
+      <nav class="zhang_admin_menu" id="zhang_admin_menu">
+        <a href="index.html"><span class="zhang_iconfont zhang_icon_pulse" aria-hidden="true"></span>仪表盘</a>
+        <a href="news.html"><span class="zhang_iconfont zhang_icon_news" aria-hidden="true"></span>资讯管理</a>
+        <a href="guide.html"><span class="zhang_iconfont zhang_icon_shield" aria-hidden="true"></span>科普管理</a>
+        <a href="user.html"><span class="zhang_iconfont zhang_icon_home" aria-hidden="true"></span>用户管理</a>
+        <div class="zhang_admin_menu_sep" aria-hidden="true"></div>
+        <a href="../index.html"><span class="zhang_iconfont zhang_icon_back" aria-hidden="true"></span>返回前台</a>
+      </nav>
+
+      <div class="zhang_admin_side_user" id="zhang_admin_side_user"></div>
+    </aside>
+
+    <main class="zhang_admin_main">
+      <header class="zhang_admin_topbar">
+        <div>
+          <h1 class="zhang_admin_title">资讯管理</h1>
+          <p class="zhang_admin_sub">维护 <code>zhang_news</code> 表中的科技资讯，支持关键词搜索与分页。</p>
+        </div>
+        <button class="zhang_btn zhang_btn_small zhang_btn_primary" type="button" id="zhang_news_add">+ 新增资讯</button>
+      </header>
+
+      <section class="zhang_card" aria-label="资讯列表">
+        <div class="zhang_admin_toolbar">
+          <form class="zhang_admin_search" id="zhang_news_search_form">
+            <input id="zhang_news_kw" type="search" placeholder="搜索标题 / 分类 / 来源" autocomplete="off" />
+            <button class="zhang_btn zhang_btn_small zhang_btn_cyan" type="submit">搜索</button>
+          </form>
+          <span class="zhang_admin_meta" id="zhang_news_meta">正在加载…</span>
+        </div>
+
+        <div class="zhang_table_wrap zhang_admin_table_gap">
+          <table class="zhang_table zhang_admin_table_wide">
+            <thead>
+              <tr>
+                <th class="zhang_admin_col_id">ID</th>
+                <th>标题</th>
+                <th class="zhang_admin_col_cat">分类</th>
+                <th class="zhang_admin_col_src">来源</th>
+                <th class="zhang_admin_col_views">浏览量</th>
+                <th class="zhang_admin_col_time">发布时间</th>
+                <th class="zhang_admin_col_ops">操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhang_news_body">
+              <tr><td colspan="7" class="zhang_admin_table_loading">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="zhang_pager" id="zhang_news_pager"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="zhang_modal_mask" id="zhang_news_modal">
+    <div class="zhang_modal zhang_admin_modal" role="dialog" aria-modal="true" aria-labelledby="zhang_news_modal_title">
+      <div class="zhang_modal_head">
+        <h2 class="zhang_modal_title" id="zhang_news_modal_title">新增资讯</h2>
+        <button class="zhang_modal_close" type="button" data-zhang-close="zhang_news_modal" aria-label="关闭">×</button>
+      </div>
+
+      <form class="zhang_form" id="zhang_news_form" novalidate>
+        <div class="zhang_admin_form_grid">
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_news_title">标题 *</label>
+            <input id="zhang_news_title" type="text" maxlength="120" placeholder="请输入资讯标题" />
+            <span class="zhang_field_error" id="zhang_news_title_error"></span>
+          </div>
+
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_news_category">分类 *</label>
+            <input id="zhang_news_category" type="text" maxlength="30" placeholder="如：科技前沿" />
+            <span class="zhang_field_error" id="zhang_news_category_error"></span>
+          </div>
+
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_news_source">来源</label>
+            <input id="zhang_news_source" type="text" maxlength="60" placeholder="默认：安立方编辑部" />
+            <span class="zhang_field_error" id="zhang_news_source_error"></span>
+          </div>
+
+          <div class="zhang_field">
+            <label class="zhang_field_label" for="zhang_news_publish">发布时间</label>
+            <input id="zhang_news_publish" type="datetime-local" />
+            <span class="zhang_field_error" id="zhang_news_publish_error"></span>
+          </div>
+
+          <div class="zhang_field zhang_admin_field_full">
+            <label class="zhang_field_label" for="zhang_news_summary">摘要 *</label>
+            <textarea id="zhang_news_summary" maxlength="255" rows="2" placeholder="不超过 255 字，用于列表展示"></textarea>
+            <span class="zhang_field_error" id="zhang_news_summary_error"></span>
+          </div>
+
+          <div class="zhang_field zhang_admin_field_full">
+            <label class="zhang_field_label" for="zhang_news_content">正文 *</label>
+            <textarea id="zhang_news_content" rows="8" placeholder="请输入正文内容"></textarea>
+            <span class="zhang_field_error" id="zhang_news_content_error"></span>
+          </div>
+        </div>
+
+        <div class="zhang_modal_actions">
+          <button class="zhang_btn zhang_btn_small zhang_btn_ghost" type="button" data-zhang-close="zhang_news_modal">取消</button>
+          <button class="zhang_btn zhang_btn_small zhang_btn_primary" type="submit" id="zhang_news_save">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/zhang_common.js"></script>
+  <script src="../js/zhang_admin.js"></script>
+  <script src="../js/zhang_admin_news.js"></script>
+</body>
+</html>

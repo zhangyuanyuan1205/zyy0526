@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：后台管理 - 仪表盘（统计概览 + ECharts 饼图 / 柱状图 + 最近用户）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仪表盘 · 安立方管理端</title>
+  <link rel="stylesheet" href="../fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="../css/zhang_common.css" />
+  <link rel="stylesheet" href="../css/zhang_admin.css" />
+</head>
+<body class="zhang_admin_body">
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_admin_layout">
+    <aside class="zhang_admin_side">
+      <a class="zhang_admin_brand" href="index.html">
+        <span class="zhang_admin_brand_mark" aria-hidden="true">安</span>
+        <span class="zhang_admin_brand_text">
+          <span class="zhang_admin_brand_name">安立方 · 管理端</span>
+          <span class="zhang_admin_brand_sub">ADMIN CONSOLE</span>
+        </span>
+      </a>
+
+      <nav class="zhang_admin_menu" id="zhang_admin_menu">
+        <a href="index.html"><span class="zhang_iconfont zhang_icon_pulse" aria-hidden="true"></span>仪表盘</a>
+        <a href="news.html"><span class="zhang_iconfont zhang_icon_news" aria-hidden="true"></span>资讯管理</a>
+        <a href="guide.html"><span class="zhang_iconfont zhang_icon_shield" aria-hidden="true"></span>科普管理</a>
+        <a href="user.html"><span class="zhang_iconfont zhang_icon_home" aria-hidden="true"></span>用户管理</a>
+        <div class="zhang_admin_menu_sep" aria-hidden="true"></div>
+        <a href="../index.html"><span class="zhang_iconfont zhang_icon_back" aria-hidden="true"></span>返回前台</a>
+      </nav>
+
+      <div class="zhang_admin_side_user" id="zhang_admin_side_user"></div>
+    </aside>
+
+    <main class="zhang_admin_main">
+      <header class="zhang_admin_topbar">
+        <div>
+          <h1 class="zhang_admin_title">仪表盘</h1>
+          <p class="zhang_admin_sub">数据来自 <code>GET /api/admin/stat/overview</code>，实时统计资讯、科普、图文、用户与安立方指数。</p>
+        </div>
+        <button class="zhang_btn zhang_btn_small zhang_btn_ghost" type="button" id="zhang_admin_refresh">
+          <span class="zhang_iconfont zhang_icon_refresh" aria-hidden="true"></span>刷新数据
+        </button>
+      </header>
+
+      <section class="zhang_admin_stats" aria-label="总量统计">
+        <article class="zhang_card zhang_admin_stat">
+          <span class="zhang_admin_stat_label">资讯总数</span>
+          <strong class="zhang_admin_stat_value" id="zhang_admin_stat_news">—</strong>
+          <span class="zhang_admin_stat_hint">zhang_news 表</span>
+        </article>
+        <article class="zhang_card zhang_admin_stat">
+          <span class="zhang_admin_stat_label">科普文章</span>
+          <strong class="zhang_admin_stat_value" id="zhang_admin_stat_guide">—</strong>
+          <span class="zhang_admin_stat_hint">zhang_guide 表</span>
+        </article>
+        <article class="zhang_card zhang_admin_stat">
+          <span class="zhang_admin_stat_label">图文素材</span>
+          <strong class="zhang_admin_stat_value" id="zhang_admin_stat_gallery">—</strong>
+          <span class="zhang_admin_stat_hint">zhang_gallery 表</span>
+        </article>
+        <article class="zhang_card zhang_admin_stat">
+          <span class="zhang_admin_stat_label">注册用户</span>
+          <strong class="zhang_admin_stat_value" id="zhang_admin_stat_user">—</strong>
+          <span class="zhang_admin_stat_hint">zhang_user 表</span>
+        </article>
+        <article class="zhang_card zhang_admin_stat zhang_admin_stat_accent">
+          <span class="zhang_admin_stat_label">平均安立方指数</span>
+          <strong class="zhang_admin_stat_value" id="zhang_admin_stat_score">—</strong>
+          <span class="zhang_admin_stat_hint">满分 100 分</span>
+        </article>
+      </section>
+
+      <section class="zhang_admin_charts" aria-label="统计图表">
+        <article class="zhang_card zhang_admin_chart_card">
+          <div class="zhang_admin_chart_head">
+            <h2 class="zhang_admin_chart_title">科普分类分布</h2>
+            <span class="zhang_admin_chart_meta" id="zhang_admin_guide_meta">加载中…</span>
+          </div>
+          <div class="zhang_admin_chart" id="zhang_admin_guide_chart"></div>
+        </article>
+
+        <article class="zhang_card zhang_admin_chart_card">
+          <div class="zhang_admin_chart_head">
+            <h2 class="zhang_admin_chart_title">安立方指数区间分布</h2>
+            <span class="zhang_admin_chart_meta" id="zhang_admin_score_meta">加载中…</span>
+          </div>
+          <div class="zhang_admin_chart" id="zhang_admin_score_chart"></div>
+        </article>
+      </section>
+
+      <section class="zhang_card" aria-label="最近用户">
+        <div class="zhang_section_head">
+          <h2 class="zhang_section_title">最近用户</h2>
+          <span class="zhang_section_meta" id="zhang_admin_recent_meta">加载中…</span>
+        </div>
+        <div class="zhang_table_wrap zhang_admin_table_wrap">
+          <table class="zhang_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>昵称</th>
+                <th>角色</th>
+                <th>最近登录</th>
+              </tr>
+            </thead>
+            <tbody id="zhang_admin_recent_body">
+              <tr><td colspan="5" class="zhang_admin_table_loading">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/zhang_common.js"></script>
+  <script src="../js/zhang_admin.js"></script>
+  <script src="../js/zhang_admin_index.js"></script>
+</body>
+</html>

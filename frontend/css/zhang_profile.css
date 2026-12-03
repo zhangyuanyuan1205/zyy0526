@@ -1,0 +1,433 @@
+/*
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 我的页面样式：用户信息卡、SVG 圆环指数、维度进度条、收藏列表、管理端与快捷入口
+*/
+
+/* ===== 页面骨架 ===== */
+.zhang_hero .zhang_tag {
+  align-self: flex-start;
+}
+
+.zhang_profile_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.zhang_profile_col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* ===== 用户信息卡 ===== */
+.zhang_profile_user {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: zhang_rise 0.55s ease both;
+}
+
+.zhang_profile_user_top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.zhang_profile_avatar {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #16110a;
+  background: linear-gradient(145deg, #ffd08a, var(--zhang_accent));
+  box-shadow: 0 12px 28px rgba(255, 180, 84, 0.28);
+  flex-shrink: 0;
+}
+
+.zhang_profile_name {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.zhang_profile_nickname {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.zhang_profile_username {
+  font-size: 13px;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_profile_badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zhang_profile_meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--zhang_line);
+  background: rgba(6, 14, 26, 0.45);
+}
+
+.zhang_profile_meta_item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.zhang_profile_meta_label {
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_profile_meta_value {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--zhang_ink);
+  word-break: break-all;
+}
+
+.zhang_profile_user_actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== 指数圆环 ===== */
+.zhang_profile_index {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: zhang_rise 0.55s ease 0.06s both;
+}
+
+.zhang_profile_ring_wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+.zhang_profile_ring {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.zhang_profile_ring_track {
+  fill: none;
+  stroke: rgba(126, 168, 208, 0.16);
+  stroke-width: 12;
+}
+
+.zhang_profile_ring_bar {
+  fill: none;
+  stroke: var(--zhang_cyan);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 389.56;
+  stroke-dashoffset: 389.56;
+  transition: stroke-dashoffset 0.8s ease;
+  filter: drop-shadow(0 0 6px rgba(46, 230, 197, 0.35));
+}
+
+.zhang_profile_ring_text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.zhang_profile_ring_text strong {
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--zhang_accent);
+}
+
+.zhang_profile_ring_text span {
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: var(--zhang_ink_dim);
+}
+
+/* ===== 维度明细 ===== */
+.zhang_profile_dims {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zhang_profile_dim {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zhang_profile_dim_top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.zhang_profile_dim_top span {
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_profile_dim_top strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--zhang_ink);
+}
+
+.zhang_profile_bar {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(126, 168, 208, 0.16);
+  overflow: hidden;
+}
+
+.zhang_profile_bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(46, 230, 197, 0.7), var(--zhang_cyan));
+  transition: width 0.8s ease;
+}
+
+.zhang_profile_dim_desc {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(147, 168, 192, 0.75);
+}
+
+/* ===== 短板建议 ===== */
+.zhang_profile_suggest_wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--zhang_line);
+}
+
+.zhang_profile_subtitle {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.zhang_profile_suggest {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zhang_profile_suggest li {
+  position: relative;
+  padding: 10px 14px 10px 30px;
+  border-radius: 10px;
+  border: 1px solid var(--zhang_line);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--zhang_ink_dim);
+  background: rgba(255, 180, 84, 0.05);
+}
+
+.zhang_profile_suggest li::before {
+  content: "!";
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+  font-weight: 700;
+  color: #16110a;
+  background: var(--zhang_accent);
+}
+
+.zhang_profile_suggest li.zhang_is_ok {
+  padding-left: 14px;
+  color: var(--zhang_cyan);
+  border-color: rgba(46, 230, 197, 0.32);
+  background: rgba(46, 230, 197, 0.07);
+}
+
+.zhang_profile_suggest li.zhang_is_ok::before {
+  content: none;
+}
+
+/* ===== 收藏列表 ===== */
+.zhang_profile_fav_block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: zhang_rise 0.55s ease 0.1s both;
+}
+
+.zhang_profile_favs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zhang_profile_fav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--zhang_line);
+  background: rgba(6, 14, 26, 0.45);
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.zhang_profile_fav:hover {
+  transform: translateX(2px);
+  border-color: rgba(255, 180, 84, 0.38);
+}
+
+.zhang_profile_fav_body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.zhang_profile_fav_title {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--zhang_ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zhang_profile_fav_title:hover {
+  color: var(--zhang_accent);
+}
+
+.zhang_profile_fav_meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: rgba(147, 168, 192, 0.8);
+}
+
+/* ===== 管理端入口 ===== */
+.zhang_profile_admin_link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 180, 84, 0.35);
+  color: var(--zhang_ink);
+  background:
+    radial-gradient(280px 140px at 100% 0%, rgba(255, 180, 84, 0.18), transparent 72%),
+    rgba(255, 180, 84, 0.06);
+  transition: transform 0.24s ease, border-color 0.24s ease;
+}
+
+.zhang_profile_admin_link:hover {
+  color: var(--zhang_ink);
+  transform: translateY(-2px);
+  border-color: rgba(255, 180, 84, 0.6);
+}
+
+.zhang_profile_admin_title {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.zhang_profile_admin_desc {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_profile_admin_arrow {
+  font-size: 18px;
+  color: var(--zhang_accent);
+}
+
+/* ===== 快捷入口 ===== */
+.zhang_profile_quick {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 1000px) {
+  .zhang_profile_layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .zhang_profile_meta {
+    grid-template-columns: 1fr;
+  }
+
+  .zhang_profile_avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhang_profile_user,
+  .zhang_profile_index,
+  .zhang_profile_fav_block {
+    animation: none;
+  }
+
+  .zhang_profile_ring_bar,
+  .zhang_profile_bar i,
+  .zhang_profile_fav,
+  .zhang_profile_admin_link {
+    transition: none;
+  }
+}
