@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：应急科普列表（分类筛选 + 关键词搜索 + 分页，支持 ?category=&kw=&page= 回填）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>应急科普 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_common.css" />
+  <link rel="stylesheet" href="css/zhang_list.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_page">
+    <header class="zhang_site_head">
+      <a class="zhang_logo" href="index.html">
+        <span class="zhang_logo_mark">安</span>
+        <span class="zhang_logo_text">
+          <span class="zhang_logo_name">安立方</span>
+          <span class="zhang_logo_sub">应急防灾科普交互页面</span>
+        </span>
+      </a>
+      <nav class="zhang_nav_links">
+        <a href="index.html">首页</a>
+        <a href="list.html">科普</a>
+        <a href="news.html">资讯</a>
+        <a href="gallery.html">图文</a>
+        <a href="preparedness.html">应急准备</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="zhang_head_user" id="zhang_head_user"></div>
+    </header>
+
+    <main class="zhang_main">
+      <section class="zhang_hero zhang_list_hero">
+        <span class="zhang_list_kicker">GUIDE LIBRARY · 应急科普</span>
+        <h1 class="zhang_hero_title">应急科普</h1>
+        <p class="zhang_hero_sub">
+          按灾害类型筛选，或直接搜索关键词，查看地震避险、火灾逃生、洪涝自救、燃气安全等科普内容。
+          每篇科普都配有可收藏的处置要点，方便在关键时刻快速回忆。
+        </p>
+      </section>
+
+      <section class="zhang_list_panel">
+        <div class="zhang_toolbar">
+          <div class="zhang_tabs" id="zhang_tabs" role="tablist" aria-label="科普分类"></div>
+          <form class="zhang_search" id="zhang_search_form" role="search">
+            <input
+              id="zhang_kw_input"
+              type="search"
+              name="kw"
+              autocomplete="off"
+              placeholder="搜索标题、摘要或正文关键词"
+              aria-label="搜索科普文章"
+            />
+            <button class="zhang_btn zhang_btn_small" type="submit">搜索</button>
+          </form>
+        </div>
+
+        <p class="zhang_list_meta" id="zhang_list_meta">正在加载科普文章…</p>
+
+        <div class="zhang_card_grid" id="zhang_list"></div>
+
+        <div class="zhang_empty" id="zhang_empty" hidden>
+          没有找到匹配的科普文章，换个分类或关键词再试试。
+        </div>
+
+        <button class="zhang_btn zhang_btn_small zhang_list_retry" id="zhang_retry" type="button" hidden>
+          重新加载
+        </button>
+
+        <div class="zhang_pager" id="zhang_pager"></div>
+      </section>
+    </main>
+
+    <footer class="zhang_site_footer">
+      <span>张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span id="zhang_footer_user">未登录</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_list.js"></script>
+</body>
+</html>

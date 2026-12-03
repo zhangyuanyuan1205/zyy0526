@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="台风防护">
+  <!-- 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash -->
+  <defs>
+    <linearGradient id="zhang_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f3239"/>
+      <stop offset="1" stop-color="#08111d"/>
+    </linearGradient>
+    <radialGradient id="zhang_glow" cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#2ee6c5" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#2ee6c5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#zhang_bg)"/>
+  <rect width="400" height="300" fill="url(#zhang_glow)"/>
+  <g fill="none" stroke="#2ee6c5" stroke-width="7" stroke-linecap="round">
+    <path d="M200 156a44 44 0 1 1-44 44"/>
+    <path d="M200 112a88 88 0 1 0 88 88"/>
+    <path d="M200 156l0 0"/>
+  </g>
+  <circle cx="200" cy="156" r="9" fill="#2ee6c5"/>
+  <text x="28" y="44" font-size="15" fill="#9fb3c8" font-family="PingFang SC, Microsoft YaHei, sans-serif" letter-spacing="2">台风防护</text>
+</svg>

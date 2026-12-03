@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：应急科技资讯列表（关键词搜索 + 分页，数据来自 zhang_news 表）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>应急资讯 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_common.css" />
+  <link rel="stylesheet" href="css/zhang_news.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_page">
+    <header class="zhang_site_head">
+      <a class="zhang_logo" href="index.html">
+        <span class="zhang_logo_mark">安</span>
+        <span class="zhang_logo_text">
+          <span class="zhang_logo_name">安立方</span>
+          <span class="zhang_logo_sub">应急防灾科普交互页面</span>
+        </span>
+      </a>
+      <nav class="zhang_nav_links">
+        <a href="index.html">首页</a>
+        <a href="list.html">科普</a>
+        <a href="news.html">资讯</a>
+        <a href="gallery.html">图文</a>
+        <a href="preparedness.html">应急准备</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="zhang_head_user" id="zhang_head_user"></div>
+    </header>
+
+    <main class="zhang_main">
+      <section class="zhang_hero zhang_news_hero">
+        <span class="zhang_news_kicker">SAFETY NEWS · 应急资讯</span>
+        <h1 class="zhang_hero_title">应急科技资讯</h1>
+        <p class="zhang_hero_sub">
+          数据来自 MySQL 表 <code>zhang_news</code>，由后端接口实时读取：追踪预警发布、救援装备与防灾技术的最新动态，
+          支持按标题、摘要、来源关键词检索。
+        </p>
+      </section>
+
+      <section class="zhang_news_panel">
+        <div class="zhang_toolbar">
+          <p class="zhang_news_note">
+            数据来自 <code>zhang_news</code> 表 · 共 <strong id="zhang_news_total">0</strong> 条资讯
+          </p>
+          <form class="zhang_search" id="zhang_search_form" role="search">
+            <input
+              id="zhang_kw_input"
+              type="search"
+              name="kw"
+              autocomplete="off"
+              placeholder="搜索标题、摘要或来源"
+              aria-label="搜索资讯"
+            />
+            <button class="zhang_btn zhang_btn_small" type="submit">搜索</button>
+          </form>
+        </div>
+
+        <p class="zhang_news_meta_line" id="zhang_news_meta">正在加载资讯…</p>
+
+        <div class="zhang_news_list" id="zhang_news_list"></div>
+
+        <div class="zhang_empty" id="zhang_empty" hidden>
+          没有找到匹配的资讯，换个关键词再试试。
+        </div>
+
+        <button class="zhang_btn zhang_btn_small zhang_news_retry" id="zhang_retry" type="button" hidden>
+          重新加载
+        </button>
+
+        <div class="zhang_pager" id="zhang_pager"></div>
+      </section>
+    </main>
+
+    <footer class="zhang_site_footer">
+      <span>张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span id="zhang_footer_user">未登录</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_news.js"></script>
+</body>
+</html>

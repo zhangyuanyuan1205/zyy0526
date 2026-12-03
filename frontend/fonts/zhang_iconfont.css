@@ -1,0 +1,69 @@
+/*
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 本地图标字体：字体文件 zhang_iconfont.woff2 已放置于本目录，页面通过本地相对路径引用，不使用外部 CDN
+*/
+
+@font-face {
+  font-family: "zhang_iconfont";
+  src: url("zhang_iconfont.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.zhang_iconfont {
+  display: inline-block;
+  font-family: "zhang_iconfont" !important;
+  font-size: 1em;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 图标码位（从图标字体的 css 中提取） */
+.zhang_icon_home::before {
+  content: "\ee1f";
+}
+
+.zhang_icon_database::before {
+  content: "\ec16";
+}
+
+.zhang_icon_news::before {
+  content: "\ef8f";
+}
+
+.zhang_icon_gallery::before {
+  content: "\eda5";
+}
+
+.zhang_icon_shield::before {
+  content: "\f100";
+}
+
+.zhang_icon_back::before {
+  content: "\ea60";
+}
+
+.zhang_icon_pulse::before {
+  content: "\ee11";
+}
+
+.zhang_icon_alert::before {
+  content: "\ea21";
+}
+
+.zhang_icon_refresh::before {
+  content: "\f064";
+}
+
+.zhang_icon_eye::before {
+  content: "\uecb5";
+}
+
+.zhang_icon_eye_off::before {
+  content: "\uecb7";
+}

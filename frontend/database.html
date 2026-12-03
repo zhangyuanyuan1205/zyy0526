@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash
+ 页面：数据库连接测试
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>连接数据库 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_database.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_wrap">
+    <header class="zhang_header">
+      <a class="zhang_back" href="index.html"><span class="zhang_iconfont zhang_icon_back" aria-hidden="true"></span> 返回首页</a>
+      <span class="zhang_tag">MySQL 连接测试</span>
+    </header>
+
+    <main class="zhang_panel">
+      <div class="zhang_panel_head">
+        <h1 class="zhang_title">连接数据库</h1>
+        <p class="zhang_desc">输入 MySQL 账号密码，测试后端与数据库之间的连通性。</p>
+      </div>
+
+      <form class="zhang_form" id="zhang_db_form" autocomplete="off" novalidate>
+        <label class="zhang_field" for="zhang_user">
+          <span class="zhang_label">用户名</span>
+          <input class="zhang_input" id="zhang_user" name="user" type="text" value="root" placeholder="请输入 MySQL 用户名" required />
+        </label>
+
+        <label class="zhang_field" for="zhang_password">
+          <span class="zhang_label">密码</span>
+          <span class="zhang_pwd_box">
+            <input class="zhang_input" id="zhang_password" name="password" type="password" value="123456" placeholder="请输入 MySQL 密码" required />
+            <button class="zhang_pwd_toggle" id="zhang_pwd_toggle" type="button" aria-label="显示或隐藏密码">显示</button>
+          </span>
+        </label>
+
+        <p class="zhang_hint">主机与库名由后端 <code>backend/.env</code> 提供（DB_HOST / DB_NAME），此页只需填写账号密码。</p>
+
+        <button class="zhang_submit" id="zhang_submit" type="submit">连接数据库</button>
+      </form>
+
+      <div class="zhang_result" id="zhang_result" aria-live="polite">
+        <div class="zhang_result_body">
+          <p class="zhang_result_msg" id="zhang_result_msg"></p>
+          <ul class="zhang_result_list" id="zhang_result_list"></ul>
+        </div>
+      </div>
+    </main>
+
+    <footer class="zhang_footer">张圆圆 · 24001010526 · 计算机 24005 班</footer>
+  </div>
+
+  <script src="js/zhang_database.js"></script>
+</body>
+</html>

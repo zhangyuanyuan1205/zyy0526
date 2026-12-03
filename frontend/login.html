@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：登录（Canvas 图形验证码 + token 保持 + ?redirect= 回跳）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_common.css" />
+  <link rel="stylesheet" href="css/zhang_auth.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_page">
+    <header class="zhang_site_head">
+      <a class="zhang_logo" href="index.html">
+        <span class="zhang_logo_mark">安</span>
+        <span class="zhang_logo_text">
+          <span class="zhang_logo_name">安立方</span>
+          <span class="zhang_logo_sub">应急防灾科普交互页面</span>
+        </span>
+      </a>
+      <nav class="zhang_nav_links">
+        <a href="index.html">首页</a>
+        <a href="list.html">科普</a>
+        <a href="news.html">资讯</a>
+        <a href="gallery.html">图文</a>
+        <a href="preparedness.html">应急准备</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="zhang_head_user" id="zhang_head_user"></div>
+    </header>
+
+    <main class="zhang_main">
+      <div class="zhang_auth_wrap">
+        <section class="zhang_auth_brand">
+          <span class="zhang_auth_kicker">ANLIFANG · SAFETY LOGIN</span>
+          <h1 class="zhang_auth_title">登录安立方<br />建立你的家庭应急档案</h1>
+          <p class="zhang_auth_desc">
+            安立方把"看科普、备物资、练技能"串成一条完整的应急准备链路：
+            每一次物资勾选、每一道防灾答题，都会计入你的安立方指数。
+          </p>
+          <ul class="zhang_auth_points">
+            <li><span class="zhang_iconfont zhang_icon_shield" aria-hidden="true"></span>加密存储密码，登录状态保持 7 天</li>
+            <li><span class="zhang_iconfont zhang_icon_pulse" aria-hidden="true"></span>五维加权指数，定位你的应急短板</li>
+            <li><span class="zhang_iconfont zhang_icon_alert" aria-hidden="true"></span>AI 物资参谋，按家庭情况生成清单</li>
+          </ul>
+        </section>
+
+        <section class="zhang_auth_card">
+          <div class="zhang_auth_card_head">
+            <h2>账号登录</h2>
+            <p>请输入用户名、密码与图形验证码</p>
+          </div>
+
+          <form class="zhang_form" id="zhang_login_form" novalidate>
+            <div class="zhang_field">
+              <label class="zhang_field_label" for="zhang_username">用户名</label>
+              <input id="zhang_username" name="username" type="text" autocomplete="username" placeholder="请输入用户名" />
+              <span class="zhang_field_error" id="zhang_username_error"></span>
+            </div>
+
+            <div class="zhang_field">
+              <label class="zhang_field_label" for="zhang_password">密码</label>
+              <div class="zhang_pwd_wrap">
+                <input id="zhang_password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" />
+                <button class="zhang_pwd_toggle" id="zhang_pwd_toggle" type="button" aria-label="显示或隐藏密码">
+                  <span class="zhang_iconfont zhang_icon_eye" aria-hidden="true"></span>
+                </button>
+              </div>
+              <span class="zhang_field_error" id="zhang_password_error"></span>
+            </div>
+
+            <div class="zhang_field">
+              <label class="zhang_field_label" for="zhang_captcha_input">图形验证码</label>
+              <div class="zhang_captcha_row">
+                <input id="zhang_captcha_input" name="captcha" type="text" maxlength="4" placeholder="输入右侧 4 位字符" />
+                <canvas class="zhang_captcha_canvas" id="zhang_captcha_canvas" width="128" height="44" title="点击刷新验证码"></canvas>
+                <span class="zhang_captcha_tip">看不清？点击验证码图片刷新</span>
+              </div>
+              <span class="zhang_field_error" id="zhang_captcha_error"></span>
+            </div>
+
+            <div class="zhang_alert" id="zhang_login_alert" hidden></div>
+
+            <button class="zhang_btn zhang_btn_primary zhang_btn_block" id="zhang_login_submit" type="submit">登录</button>
+
+            <div class="zhang_auth_foot">
+              <span>还没有账号？<a href="register.html">立即注册</a></span>
+              <a href="index.html">返回首页</a>
+            </div>
+
+            <div class="zhang_auth_demo">演示管理员账号：zhang_admin ／ 123456（其余测试账号密码同为 123456）</div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="zhang_site_footer">
+      <span>张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span id="zhang_footer_user">未登录</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_login.js"></script>
+</body>
+</html>

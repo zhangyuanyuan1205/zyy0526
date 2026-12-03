@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash
+ 页面：应急科普图文列表
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>应急科普图文 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_gallery.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_wrap">
+    <header class="zhang_header">
+      <a class="zhang_back" href="index.html"><span class="zhang_iconfont zhang_icon_back" aria-hidden="true"></span> 返回首页</a>
+      <span class="zhang_tag">图文列表</span>
+    </header>
+
+    <main class="zhang_main">
+      <section class="zhang_hero">
+        <h1 class="zhang_title">应急科普图文</h1>
+        <p class="zhang_sub">标题、说明与图片路径均存放在 MySQL 表 <code>zhang_gallery</code>，图片位于 <code>images/</code> 目录。</p>
+      </section>
+
+      <section class="zhang_api" aria-label="接口信息">
+        <div class="zhang_api_row">
+          <span class="zhang_method">GET</span>
+          <a class="zhang_api_url" id="zhang_api_url" href="/api/gallery" target="_blank" rel="noopener">/api/gallery</a>
+        </div>
+        <p class="zhang_api_meta" id="zhang_api_meta">正在请求接口…</p>
+      </section>
+
+      <section class="zhang_list_wrap" aria-live="polite">
+        <p class="zhang_state" id="zhang_state">正在加载图文…</p>
+        <button class="zhang_retry" id="zhang_retry" type="button" hidden>重新加载</button>
+        <div class="zhang_gallery" id="zhang_gallery"></div>
+      </section>
+    </main>
+
+    <footer class="zhang_footer">张圆圆 · 24001010526 · 计算机 24005 班</footer>
+  </div>
+
+  <script src="js/zhang_gallery.js"></script>
+</body>
+</html>

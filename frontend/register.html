@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：注册（用户名 / 手机号正则校验、密码强度提示）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_common.css" />
+  <link rel="stylesheet" href="css/zhang_auth.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_page">
+    <header class="zhang_site_head">
+      <a class="zhang_logo" href="index.html">
+        <span class="zhang_logo_mark">安</span>
+        <span class="zhang_logo_text">
+          <span class="zhang_logo_name">安立方</span>
+          <span class="zhang_logo_sub">应急防灾科普交互页面</span>
+        </span>
+      </a>
+      <nav class="zhang_nav_links">
+        <a href="index.html">首页</a>
+        <a href="list.html">科普</a>
+        <a href="news.html">资讯</a>
+        <a href="gallery.html">图文</a>
+        <a href="preparedness.html">应急准备</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="zhang_head_user" id="zhang_head_user"></div>
+    </header>
+
+    <main class="zhang_main">
+      <div class="zhang_auth_wrap">
+        <section class="zhang_auth_brand">
+          <span class="zhang_auth_kicker">ANLIFANG · CREATE ACCOUNT</span>
+          <h1 class="zhang_auth_title">创建账号<br />让应急准备可量化</h1>
+          <p class="zhang_auth_desc">
+            注册后即可保存物资准备状态、参与防灾小测验、获取 AI 定制的家庭物资清单，
+            并在"我的"页面查看安立方指数与短板建议。
+          </p>
+          <ul class="zhang_auth_points">
+            <li><span class="zhang_iconfont zhang_icon_shield" aria-hidden="true"></span>密码使用 bcrypt 加密存储</li>
+            <li><span class="zhang_iconfont zhang_icon_pulse" aria-hidden="true"></span>按 30 / 25 / 20 / 15 / 10 权重计算指数</li>
+            <li><span class="zhang_iconfont zhang_icon_gallery" aria-hidden="true"></span>收藏科普文章，随查随用</li>
+          </ul>
+        </section>
+
+        <section class="zhang_auth_card">
+          <div class="zhang_auth_card_head">
+            <h2>注册新账号</h2>
+            <p>带 * 为必填项，用户名注册后不可修改</p>
+          </div>
+
+          <form class="zhang_form" id="zhang_register_form" novalidate>
+            <div class="zhang_field_row">
+              <div class="zhang_field">
+                <label class="zhang_field_label" for="zhang_reg_username">用户名 *</label>
+                <input id="zhang_reg_username" type="text" autocomplete="username" placeholder="字母开头，4-20 位" />
+                <span class="zhang_field_error" id="zhang_reg_username_error"></span>
+              </div>
+              <div class="zhang_field">
+                <label class="zhang_field_label" for="zhang_reg_nickname">昵称</label>
+                <input id="zhang_reg_nickname" type="text" maxlength="32" placeholder="不填则默认同用户名" />
+                <span class="zhang_field_error" id="zhang_reg_nickname_error"></span>
+              </div>
+            </div>
+
+            <div class="zhang_field">
+              <label class="zhang_field_label" for="zhang_reg_phone">手机号 *</label>
+              <input id="zhang_reg_phone" type="tel" maxlength="11" autocomplete="tel" placeholder="11 位大陆手机号" />
+              <span class="zhang_field_error" id="zhang_reg_phone_error"></span>
+            </div>
+
+            <div class="zhang_field">
+              <label class="zhang_field_label" for="zhang_reg_password">密码 *</label>
+              <div class="zhang_pwd_wrap">
+                <input id="zhang_reg_password" type="password" autocomplete="new-password" placeholder="6-20 位，建议字母与数字组合" />
+                <button class="zhang_pwd_toggle" id="zhang_reg_pwd_toggle" type="button" aria-label="显示或隐藏密码">
+                  <span class="zhang_iconfont zhang_icon_eye" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="zhang_strength">
+                <span class="zhang_strength_bar"><i id="zhang_strength_bar"></i></span>
+                <span class="zhang_strength_text" id="zhang_strength_text">未输入</span>
+              </div>
+              <span class="zhang_field_error" id="zhang_reg_password_error"></span>
+            </div>
+
+            <div class="zhang_field">
+              <label class="zhang_field_label" for="zhang_reg_confirm">确认密码 *</label>
+              <input id="zhang_reg_confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码" />
+              <span class="zhang_field_error" id="zhang_reg_confirm_error"></span>
+            </div>
+
+            <label class="zhang_checkline">
+              <input id="zhang_reg_agree" type="checkbox" checked />
+              我已阅读并同意《安立方用户使用说明》
+            </label>
+
+            <div class="zhang_alert" id="zhang_reg_alert" hidden></div>
+
+            <button class="zhang_btn zhang_btn_primary zhang_btn_block" id="zhang_reg_submit" type="submit">注册账号</button>
+
+            <div class="zhang_auth_foot">
+              <span>已有账号？<a href="login.html">返回登录</a></span>
+              <a href="index.html">返回首页</a>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="zhang_site_footer">
+      <span>张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span id="zhang_footer_user">未登录</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_register.js"></script>
+</body>
+</html>

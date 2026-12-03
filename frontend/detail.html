@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：应急科普详情（正文分段渲染 + 收藏 + 相关推荐，URL 参数 id）
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科普详情 · 安立方</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_common.css" />
+  <link rel="stylesheet" href="css/zhang_detail.css" />
+</head>
+<body>
+  <div class="zhang_bg" aria-hidden="true"></div>
+  <div class="zhang_grid" aria-hidden="true"></div>
+
+  <div class="zhang_page">
+    <header class="zhang_site_head">
+      <a class="zhang_logo" href="index.html">
+        <span class="zhang_logo_mark">安</span>
+        <span class="zhang_logo_text">
+          <span class="zhang_logo_name">安立方</span>
+          <span class="zhang_logo_sub">应急防灾科普交互页面</span>
+        </span>
+      </a>
+      <nav class="zhang_nav_links">
+        <a href="index.html">首页</a>
+        <a href="list.html">科普</a>
+        <a href="news.html">资讯</a>
+        <a href="gallery.html">图文</a>
+        <a href="preparedness.html">应急准备</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="zhang_head_user" id="zhang_head_user"></div>
+    </header>
+
+    <main class="zhang_main">
+      <div class="zhang_detail_crumb">
+        <a class="zhang_detail_back" href="list.html">
+          <span class="zhang_iconfont zhang_icon_back" aria-hidden="true"></span>
+          返回科普列表
+        </a>
+        <span class="zhang_detail_crumb_sep" aria-hidden="true">/</span>
+        <span class="zhang_detail_crumb_now" id="zhang_crumb_now">科普详情</span>
+      </div>
+
+      <div class="zhang_loading_box" id="zhang_detail_loading">
+        <span class="zhang_spinner" aria-hidden="true"></span>
+        正在加载科普文章…
+      </div>
+
+      <section class="zhang_detail_error" id="zhang_detail_error" hidden>
+        <h2 class="zhang_detail_error_title">内容加载失败</h2>
+        <p class="zhang_detail_error_text" id="zhang_error_text">请稍后重试。</p>
+        <div class="zhang_row zhang_detail_error_ops">
+          <a class="zhang_btn zhang_btn_primary" href="list.html">返回科普列表</a>
+          <button class="zhang_btn" id="zhang_error_retry" type="button">重新加载</button>
+        </div>
+      </section>
+
+      <div class="zhang_detail_layout" id="zhang_detail_layout" hidden>
+        <article class="zhang_article">
+          <div class="zhang_article_head">
+            <div class="zhang_article_top">
+              <span class="zhang_chip" id="zhang_detail_category">科普</span>
+              <span class="zhang_article_views" id="zhang_detail_views">0 浏览</span>
+            </div>
+            <h1 class="zhang_article_title" id="zhang_detail_title">正在加载…</h1>
+            <div class="zhang_article_meta">
+              <span id="zhang_detail_time">发布时间：—</span>
+            </div>
+            <div class="zhang_article_ops">
+              <button class="zhang_btn zhang_btn_small zhang_fav_btn" id="zhang_fav_btn" type="button">
+                <span class="zhang_iconfont zhang_icon_shield" aria-hidden="true"></span>
+                <span id="zhang_fav_text">收藏本篇</span>
+              </button>
+              <a class="zhang_btn zhang_btn_small zhang_btn_ghost" href="list.html">更多科普</a>
+            </div>
+          </div>
+
+          <figure class="zhang_article_cover">
+            <img id="zhang_detail_image" alt="科普封面" />
+          </figure>
+
+          <p class="zhang_article_lead" id="zhang_detail_summary"></p>
+          <div class="zhang_article_body" id="zhang_article_body"></div>
+
+          <div class="zhang_article_foot">
+            <span>内容整理自安立方应急科普库，仅用于教学演示。</span>
+            <span id="zhang_article_foot_time"></span>
+          </div>
+        </article>
+
+        <aside class="zhang_detail_aside">
+          <div class="zhang_section_head">
+            <h2 class="zhang_section_title">相关推荐</h2>
+            <span class="zhang_section_meta" id="zhang_related_count"></span>
+          </div>
+          <div class="zhang_related_list" id="zhang_related_list"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="zhang_site_footer">
+      <span>张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span id="zhang_footer_user">未登录</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_detail.js"></script>
+</body>
+</html>

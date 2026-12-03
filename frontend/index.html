@@ -1,32 +1,139 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <!--
- 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash
- 页面：项目首页（导航页）
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 页面：项目首页（Canvas 粒子背景 + 轮播 + 推荐科普 + 指数与 AI 入口 + 页面导航）
 -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>安立方 · 应急防灾科普交互页面</title>
+  <link rel="stylesheet" href="fonts/zhang_iconfont.css" />
+  <link rel="stylesheet" href="css/zhang_common.css" />
   <link rel="stylesheet" href="css/zhang_index.css" />
 </head>
 <body>
   <canvas id="zhang_canvas" class="zhang_canvas"></canvas>
   <div class="zhang_glow" aria-hidden="true"></div>
 
-  <div class="zhang_wrap">
-    <header class="zhang_header">
-      <div class="zhang_brand">
-        <span class="zhang_brand_mark" aria-hidden="true">安</span>
-        <div class="zhang_brand_text">
-          <h1 class="zhang_title">安立方</h1>
-          <p class="zhang_subtitle">应急防灾科普交互页面</p>
-        </div>
-      </div>
-      <span class="zhang_tag">项目类别 · 自选</span>
+  <div class="zhang_page">
+    <header class="zhang_site_head">
+      <a class="zhang_logo" href="index.html">
+        <span class="zhang_logo_mark">安</span>
+        <span class="zhang_logo_text">
+          <span class="zhang_logo_name">安立方</span>
+          <span class="zhang_logo_sub">应急防灾科普交互页面</span>
+        </span>
+      </a>
+      <nav class="zhang_nav_links">
+        <a href="index.html">首页</a>
+        <a href="list.html">科普</a>
+        <a href="news.html">资讯</a>
+        <a href="gallery.html">图文</a>
+        <a href="preparedness.html">应急准备</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <div class="zhang_head_user" id="zhang_head_user"></div>
     </header>
 
     <main class="zhang_main">
+      <section class="zhang_hero zhang_home_hero" aria-label="项目简介">
+        <span class="zhang_tag">项目类别 · 自选</span>
+        <h1 class="zhang_hero_title">安立方 · 应急防灾科普交互页面</h1>
+        <p class="zhang_hero_sub">
+          从「看得懂」到「做得对」：用科普文章、图文卡片、AI 物资参谋与五维安立方指数，
+          把家庭应急准备拆成每天都能完成的小事。
+        </p>
+        <div class="zhang_hero_actions">
+          <a class="zhang_btn zhang_btn_primary" href="list.html">开始阅读科普</a>
+          <a class="zhang_btn zhang_btn_cyan" href="preparedness.html">生成我的应急清单</a>
+          <a class="zhang_btn" href="profile.html">查看我的安立方指数</a>
+        </div>
+      </section>
+
+      <section class="zhang_home_carousel" id="zhang_home_carousel" aria-label="应急要点轮播">
+        <div class="zhang_carousel_viewport">
+          <div class="zhang_carousel_track" id="zhang_carousel_track">
+            <a class="zhang_slide" href="list.html?category=地震避险">
+              <img class="zhang_slide_img" src="images/earthquake_duck_and_cover.jpg" alt="地震避险演练" />
+              <div class="zhang_slide_mask"></div>
+              <div class="zhang_slide_body">
+                <span class="zhang_chip zhang_chip_accent">地震避险</span>
+                <h2 class="zhang_slide_title">黄金十二秒：伏地、遮挡、手抓牢</h2>
+                <p class="zhang_slide_text">强震来时先保护头颈，主震结束后再有序撤离，切勿乘电梯。</p>
+              </div>
+            </a>
+            <a class="zhang_slide" href="list.html?category=火灾逃生">
+              <img class="zhang_slide_img" src="images/fire_escape_stairwell.jpg" alt="火灾疏散楼梯" />
+              <div class="zhang_slide_mask"></div>
+              <div class="zhang_slide_body">
+                <span class="zhang_chip zhang_chip_accent">火灾逃生</span>
+                <h2 class="zhang_slide_title">浓烟才是杀手：低姿捂鼻走楼梯</h2>
+                <p class="zhang_slide_text">贴近地面呼吸更安全，随手关门延缓火势，严禁乘坐电梯。</p>
+              </div>
+            </a>
+            <a class="zhang_slide" href="list.html?category=应急物资">
+              <img class="zhang_slide_img" src="images/family_emergency_kit.jpg" alt="家庭应急包" />
+              <div class="zhang_slide_mask"></div>
+              <div class="zhang_slide_body">
+                <span class="zhang_chip zhang_chip_accent">应急物资</span>
+                <h2 class="zhang_slide_title">一个应急包，守住灾后 72 小时</h2>
+                <p class="zhang_slide_text">水、食物、手电、急救包，按家庭人数准备并定期轮换。</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <button class="zhang_carousel_btn zhang_carousel_prev" id="zhang_carousel_prev" type="button" aria-label="上一张">‹</button>
+        <button class="zhang_carousel_btn zhang_carousel_next" id="zhang_carousel_next" type="button" aria-label="下一张">›</button>
+        <div class="zhang_carousel_dots" id="zhang_carousel_dots"></div>
+      </section>
+
+      <section aria-label="推荐科普">
+        <div class="zhang_section_head">
+          <h2 class="zhang_section_title">推荐科普</h2>
+          <a class="zhang_section_meta" href="list.html">查看全部科普 →</a>
+        </div>
+        <div class="zhang_card_grid" id="zhang_home_guides">
+          <div class="zhang_loading_box"><span class="zhang_spinner"></span>正在加载推荐科普…</div>
+        </div>
+      </section>
+
+      <section class="zhang_home_features" aria-label="指数与 AI 入口">
+        <article class="zhang_card zhang_home_feature">
+          <div class="zhang_home_feature_head">
+            <span class="zhang_iconfont zhang_icon_pulse zhang_home_feature_icon" aria-hidden="true"></span>
+            <div>
+              <h2 class="zhang_card_title">我的安立方指数</h2>
+              <p class="zhang_card_text">按物资储备 30、知识掌握 25、路线熟悉 20、演练参与 15、信息更新 10 加权计算。</p>
+            </div>
+          </div>
+          <div class="zhang_home_score" id="zhang_home_score">
+            <span class="zhang_home_score_num">--</span>
+            <span class="zhang_home_score_unit">/ 100</span>
+          </div>
+          <p class="zhang_card_text" id="zhang_home_score_tip">登录后即可查看你的五维指数与短板建议</p>
+          <a class="zhang_btn zhang_btn_small zhang_btn_cyan" href="profile.html" id="zhang_home_score_link">进入我的页面</a>
+        </article>
+
+        <article class="zhang_card zhang_home_feature">
+          <div class="zhang_home_feature_head">
+            <span class="zhang_iconfont zhang_icon_shield zhang_home_feature_icon" aria-hidden="true"></span>
+            <div>
+              <h2 class="zhang_card_title">AI 物资参谋</h2>
+              <p class="zhang_card_text">告诉参谋家庭人数、成员构成与所在地区灾种，自动生成结构化物资清单，一键加入我的准备。</p>
+            </div>
+          </div>
+          <div class="zhang_home_flow">
+            <span class="zhang_home_step">填写家庭情况</span>
+            <span class="zhang_home_step_line" aria-hidden="true"></span>
+            <span class="zhang_home_step">AI 生成清单</span>
+            <span class="zhang_home_step_line" aria-hidden="true"></span>
+            <span class="zhang_home_step">勾选计入指数</span>
+          </div>
+          <a class="zhang_btn zhang_btn_small zhang_btn_primary" href="preparedness.html">去生成物资清单</a>
+        </article>
+      </section>
+
       <section class="zhang_profile" aria-label="个人信息">
         <div class="zhang_profile_item">
           <span class="zhang_profile_label">姓名</span>
@@ -55,24 +162,91 @@
         <div class="zhang_nav_grid">
           <a class="zhang_nav_card" href="index.html">
             <span class="zhang_nav_index">01</span>
+            <span class="zhang_iconfont zhang_icon_home zhang_nav_icon" aria-hidden="true"></span>
             <h3 class="zhang_nav_name">首页</h3>
-            <p class="zhang_nav_desc">项目总览与页面入口，含 Canvas 粒子背景动画</p>
+            <p class="zhang_nav_desc">轮播、推荐科普、指数与 AI 入口，Canvas 粒子背景动画</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="list.html">
+            <span class="zhang_nav_index">02</span>
+            <span class="zhang_iconfont zhang_icon_shield zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">应急科普</h3>
+            <p class="zhang_nav_desc">分类浏览科普文章，支持关键词搜索、分页与详情收藏</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="news.html">
+            <span class="zhang_nav_index">03</span>
+            <span class="zhang_iconfont zhang_icon_news zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">科技资讯</h3>
+            <p class="zhang_nav_desc">从 zhang_news 表读取资讯，支持搜索、分页与详情页</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="gallery.html">
+            <span class="zhang_nav_index">04</span>
+            <span class="zhang_iconfont zhang_icon_gallery zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">应急科普图文</h3>
+            <p class="zhang_nav_desc">从 zhang_gallery 表读取图文，本地实拍图片卡片展示</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="preparedness.html">
+            <span class="zhang_nav_index">05</span>
+            <span class="zhang_iconfont zhang_icon_alert zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">应急准备</h3>
+            <p class="zhang_nav_desc">AI 物资参谋、物资勾选、路线标记与防灾小测验</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="profile.html">
+            <span class="zhang_nav_index">06</span>
+            <span class="zhang_iconfont zhang_icon_pulse zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">我的</h3>
+            <p class="zhang_nav_desc">安立方指数环、五维明细、收藏列表与管理端入口</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="login.html">
+            <span class="zhang_nav_index">07</span>
+            <span class="zhang_iconfont zhang_icon_eye zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">登录</h3>
+            <p class="zhang_nav_desc">Canvas 图形验证码、表单正则校验、登录态保持与回跳</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="register.html">
+            <span class="zhang_nav_index">08</span>
+            <span class="zhang_iconfont zhang_icon_shield zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">注册</h3>
+            <p class="zhang_nav_desc">用户名与手机号正则校验、密码强度提示、bcrypt 加密入库</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="database.html">
+            <span class="zhang_nav_index">09</span>
+            <span class="zhang_iconfont zhang_icon_database zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">连接数据库</h3>
+            <p class="zhang_nav_desc">输入 MySQL 账号密码，测试数据库连接并查看结果提示</p>
             <span class="zhang_nav_arrow" aria-hidden="true">→</span>
           </a>
         </div>
 
-        <p class="zhang_nav_tip">后续完成的页面会在此追加超链接入口（文件名含 detail 的详情页除外）。</p>
+        <p class="zhang_nav_tip">详情页（文件名含 detail）通过列表与资讯卡片进入，不在此单列入入口。</p>
       </section>
     </main>
 
-    <footer class="zhang_footer">
-      <span class="zhang_footer_meta">张圆圆 · 24001010526 · 计算机 24005 班</span>
+    <footer class="zhang_site_footer">
+      <span>张圆圆 · 24001010526 · 计算机 24005 班</span>
+      <span id="zhang_footer_user">未登录</span>
       <span class="zhang_status" id="zhang_api_status">
         <i class="zhang_status_dot" aria-hidden="true"></i>接口检测中…
       </span>
     </footer>
   </div>
 
+  <script src="js/zhang_common.js"></script>
   <script src="js/zhang_index.js"></script>
 </body>
 </html>

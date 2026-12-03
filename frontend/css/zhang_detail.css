@@ -1,0 +1,315 @@
+/*
+ 姓名：张圆圆 | 学号：24001010526 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ 详情页样式（科普详情 / 资讯详情共用）：面包屑、正文两栏布局、收藏按钮、相关推荐卡片
+*/
+
+/* ===== 面包屑 ===== */
+.zhang_detail_crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  letter-spacing: 0.6px;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_detail_back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--zhang_ink_dim);
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.zhang_detail_back:hover {
+  color: var(--zhang_accent);
+  transform: translateX(-3px);
+}
+
+.zhang_detail_crumb_sep {
+  opacity: 0.5;
+}
+
+.zhang_detail_crumb_now {
+  color: var(--zhang_accent);
+}
+
+/* ===== 两栏布局 ===== */
+.zhang_detail_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 22px;
+  align-items: start;
+  animation: zhang_rise 0.55s ease both;
+}
+
+/* ===== 正文主体 ===== */
+.zhang_article {
+  padding: 28px 30px 24px;
+  border-radius: var(--zhang_radius);
+  border: 1px solid var(--zhang_line);
+  background:
+    radial-gradient(520px 200px at 0% 0%, rgba(255, 180, 84, 0.08), transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018));
+}
+
+.zhang_article_head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zhang_article_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.zhang_article_views {
+  font-size: 12px;
+  color: rgba(147, 168, 192, 0.85);
+}
+
+.zhang_article_title {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.zhang_article_meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_article_ops {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+/* 收藏按钮选中态 */
+.zhang_fav_btn.zhang_is_active {
+  color: var(--zhang_accent);
+  border-color: rgba(255, 180, 84, 0.5);
+  background: var(--zhang_accent_soft);
+}
+
+/* 封面 */
+.zhang_article_cover {
+  margin: 22px 0 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--zhang_line);
+  background: #0c1a2a;
+}
+
+.zhang_article_cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* 摘要 */
+.zhang_article_lead {
+  margin: 22px 0 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--zhang_accent);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 180, 84, 0.07);
+  font-size: 14px;
+  line-height: 1.9;
+  color: #cfdcea;
+}
+
+/* 正文段落 */
+.zhang_article_body {
+  margin-top: 20px;
+}
+
+.zhang_article_body p {
+  margin: 0 0 15px;
+  font-size: 14.5px;
+  line-height: 2;
+  color: #cfdcea;
+}
+
+.zhang_article_body p:last-child {
+  margin-bottom: 0;
+}
+
+/* 正文底部 */
+.zhang_article_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--zhang_line);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: rgba(147, 168, 192, 0.72);
+}
+
+/* 资讯来源行 */
+.zhang_detail_source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--zhang_accent);
+  background: var(--zhang_accent_soft);
+  border: 1px solid rgba(255, 180, 84, 0.28);
+}
+
+/* ===== 相关推荐 ===== */
+.zhang_detail_aside {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zhang_related_list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zhang_related_card {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--zhang_line);
+  background: var(--zhang_surface);
+  color: inherit;
+  transition: transform 0.26s ease, border-color 0.26s ease, background 0.26s ease;
+}
+
+.zhang_related_card:hover {
+  color: inherit;
+  transform: translateY(-3px);
+  border-color: rgba(255, 180, 84, 0.45);
+  background: var(--zhang_surface_strong);
+}
+
+.zhang_related_thumb {
+  width: 92px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #0c1a2a;
+}
+
+.zhang_related_body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.zhang_related_title {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.zhang_related_meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: rgba(147, 168, 192, 0.78);
+}
+
+.zhang_related_empty {
+  padding: 22px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--zhang_line);
+  font-size: 12.5px;
+  text-align: center;
+  color: var(--zhang_ink_dim);
+}
+
+/* ===== 错误态 ===== */
+.zhang_detail_error {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 34px 30px;
+  border-radius: var(--zhang_radius);
+  border: 1px dashed rgba(255, 107, 107, 0.45);
+  background: rgba(255, 107, 107, 0.06);
+  text-align: center;
+}
+
+.zhang_detail_error_title {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 1px;
+  color: var(--zhang_danger);
+}
+
+.zhang_detail_error_text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: rgba(255, 138, 138, 0.92);
+}
+
+.zhang_detail_error_ops {
+  justify-content: center;
+  margin-top: 4px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 1000px) {
+  .zhang_detail_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .zhang_detail_aside {
+    position: static;
+  }
+
+  .zhang_article {
+    padding: 22px 18px 20px;
+  }
+
+  .zhang_article_title {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhang_detail_layout {
+    animation: none;
+  }
+
+  .zhang_related_card,
+  .zhang_detail_back {
+    transition: none;
+  }
+}
