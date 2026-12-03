@@ -271,3 +271,72 @@ SET `zhang_password` = '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dm
 ```
 
 > 本轮之后的新增建表、改表与数据变更继续追加在本文件末尾。
+
+---
+
+## 8. 完整重建补充：zhang_guide 与 zhang_user 基础建表（2026-12-03）
+
+> 说明：`zhang_guide`、`zhang_user` 为本项目早期已存在的表，前文只记录了后续 ALTER / UPDATE。
+> 为保证「仅凭本文件即可在新机器完整重建」，此处补齐两张表的基础建表语句与初始数据。
+>
+> **完整重建执行顺序**：第 1 节（建库）→ 第 8 节（建 zhang_guide、zhang_user）→ 第 2 节（zhang_news）→ 第 3、4 节（zhang_gallery）→ 第 6 节（会话/勾选/演练/权重四表）→ 第 5 节（zhang_guide 增加正文列并补齐正文、替换本地图片）→ 第 7 节（用户密码改为 bcrypt）。
+
+```sql
+-- 执行时间：2026-12-03 17:20
+CREATE TABLE IF NOT EXISTS `zhang_guide` (
+  `zhang_id` int unsigned NOT NULL AUTO_INCREMENT COMMENT '科普ID',
+  `zhang_title` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '标题',
+  `zhang_category` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '分类',
+  `zhang_summary` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '摘要',
+  `zhang_image` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '封面图',
+  `zhang_publish_time` datetime NOT NULL COMMENT '发布时间',
+  `zhang_view_count` int unsigned NOT NULL DEFAULT '0' COMMENT '浏览量',
+  `zhang_created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`zhang_id`),
+  KEY `zhang_idx_publish_time` (`zhang_publish_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='应急防灾科普文章表';
+
+INSERT INTO `zhang_guide`
+  (`zhang_title`, `zhang_category`, `zhang_summary`, `zhang_image`, `zhang_publish_time`, `zhang_view_count`)
+VALUES
+('地震来了怎么办：室内避险三步法', '地震避险', '趴下、掩护、稳住，三步记住黄金十二秒的自救动作。', 'images/earthquake_duck_and_cover.jpg', '2026-11-09 10:20:00', 1892),
+('火灾逃生要点：低姿捂鼻，切勿乘坐电梯', '火灾逃生', '浓烟中保持低姿态并用湿毛巾捂住口鼻，沿安全通道有序撤离。', 'images/fire_escape_stairwell.jpg', '2026-11-07 15:05:00', 2145),
+('暴雨内涝自救：远离井盖与地下空间', '暴雨内涝', '积水路段不要贸然涉水，远离井盖、地下车库与下穿隧道。', 'images/flood_rescue_boat.jpg', '2026-11-05 09:35:00', 1478),
+('家庭应急包清单：这 12 样物品要备好', '应急物资', '饮用水、食物、手电、急救包、口哨等基础物资应定期检查更换。', 'images/family_emergency_kit.jpg', '2026-11-03 18:40:00', 2631),
+('台风来临前的 24 小时该做什么', '台风防范', '加固门窗、收好阳台杂物、储备物资，减少不必要的外出。', 'images/typhoon_window_board_up.jpg', '2026-11-01 11:15:00', 1036),
+('洪水围困如何求救与等待救援', '洪水自救', '转移到高处并发出明显求救信号，不要擅自下水游泳转移。', 'images/flood_rescue_boat.jpg', '2026-10-29 16:25:00', 1219),
+('电梯困人正确处置：按铃呼救，不要扒门', '电梯安全', '保持冷静并按下警铃或对讲求助，等待专业救援人员到场。', 'images/elevator_rescue.jpg', '2026-10-27 08:50:00', 987),
+('燃气泄漏先关阀通风，切勿开关电器', '燃气安全', '关闭阀门、开窗通风、杜绝火源，到室外安全处拨打报修电话。', 'images/gas_leak_valve_check.jpg', '2026-10-24 13:10:00', 1654),
+('心肺复苏 CPR 关键四步', '急救技能', '判断意识与呼吸、呼救、胸外按压、人工呼吸，掌握黄金四分钟。', 'images/cpr_training.jpg', '2026-10-21 19:30:00', 2873),
+('高层建筑火灾：逃生还是固守', '高层消防', '根据火势与烟气流向判断，优先走楼梯，无法撤离时封堵门缝等待救援。', 'images/fire_escape_stairwell.jpg', '2026-10-18 09:45:00', 1382),
+('地震被困废墟如何保存体力等待救援', '地震避险', '保持冷静、减少消耗、有节奏地发出求救信号，是延长生存时间的关键。', 'images/earthquake_duck_and_cover.jpg', '2026-11-11 09:40:00', 1128),
+('心肺复苏（CPR）标准动作分解', '急救技能', '判断意识与呼吸后立即呼救，按压深度 5-6 厘米、频率 100-120 次/分钟。', 'images/cpr_training.jpg', '2026-10-29 15:20:00', 1876);
+
+CREATE TABLE IF NOT EXISTS `zhang_user` (
+  `zhang_id` int unsigned NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  `zhang_username` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '用户名',
+  `zhang_password` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '密码（bcrypt）',
+  `zhang_nickname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '昵称',
+  `zhang_phone` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '手机号',
+  `zhang_role` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user' COMMENT '角色：admin/user',
+  `zhang_status` tinyint NOT NULL DEFAULT '1' COMMENT '状态：1启用 0禁用',
+  `zhang_create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  `zhang_last_login` datetime DEFAULT NULL COMMENT '最近登录时间',
+  PRIMARY KEY (`zhang_id`),
+  UNIQUE KEY `zhang_uk_username` (`zhang_username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='安立方用户表';
+
+INSERT INTO `zhang_user`
+  (`zhang_username`, `zhang_password`, `zhang_nickname`, `zhang_phone`, `zhang_role`, `zhang_status`, `zhang_create_time`, `zhang_last_login`)
+VALUES
+('zhang_admin', '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dmln6K', '张圆圆', '13800138001', 'admin', 1, '2026-09-01 09:00:00', '2026-11-26 16:31:22'),
+('zhang_editor', '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dmln6K', '李晓安', '13800138002', 'editor', 1, '2026-09-03 10:20:00', NULL),
+('zhang_rescuer', '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dmln6K', '王救援', '13800138003', 'user', 1, '2026-09-08 14:35:00', NULL),
+('zhang_doctor', '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dmln6K', '陈医生', '13800138004', 'user', 1, '2026-09-15 08:50:00', NULL),
+('zhang_teacher', '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dmln6K', '赵老师', '13800138005', 'user', 1, '2026-09-22 16:10:00', NULL),
+('zhang_student', '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dmln6K', '孙同学', '13800138006', 'user', 1, '2026-10-05 19:25:00', NULL),
+('zhang_volunteer', '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dmln6K', '周志愿', '13800138007', 'user', 1, '2026-10-18 11:40:00', NULL),
+('zhang_reporter', '$2b$10$3h9BxpdgjmXwy.VkV9iHDOAgqJLBPGrBD2rfujPRCHZW0W2Dmln6K', '吴记者', '13800138008', 'user', 1, '2026-11-02 09:15:00', NULL);
+```
+
+说明：8 个测试账号密码统一为 `123456`，表中存储的是同一 bcrypt 哈希；若需要重新生成，可用后端 `bcryptjs` 执行 `bcrypt.hash('123456', 10)`。
