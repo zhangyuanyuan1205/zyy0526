@@ -431,6 +431,67 @@ body {
   letter-spacing: 3px;
 }
 
+/* 首页数据速览 */
+.zhang_home_stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.zhang_home_stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--zhang_line);
+  background: rgba(6, 14, 26, 0.55);
+}
+
+.zhang_home_stat strong {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--zhang_cyan);
+}
+
+.zhang_home_stat span {
+  font-size: 12.5px;
+  color: var(--zhang_ink_dim);
+}
+
+.zhang_home_stat_admin {
+  border-color: rgba(255, 180, 84, 0.35);
+}
+
+.zhang_home_stat_admin strong {
+  color: var(--zhang_accent);
+}
+
+/* 首页管理端按钮 */
+.zhang_btn_admin {
+  border-color: rgba(255, 180, 84, 0.55);
+  color: var(--zhang_accent);
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(255, 180, 84, 0.2), rgba(255, 180, 84, 0.06));
+}
+
+.zhang_btn_admin:hover {
+  color: #ffd08a;
+  border-color: rgba(255, 208, 138, 0.8);
+}
+
+/* 页面导航中的管理端卡片 */
+.zhang_nav_card_admin {
+  border-color: rgba(255, 180, 84, 0.4);
+  background: linear-gradient(160deg, rgba(255, 180, 84, 0.09), var(--zhang_surface));
+}
+
+.zhang_nav_card_admin .zhang_nav_index {
+  color: var(--zhang_accent);
+  opacity: 0.9;
+}
+
 /* ===== 首页轮播 ===== */
 .zhang_home_carousel {
   position: relative;

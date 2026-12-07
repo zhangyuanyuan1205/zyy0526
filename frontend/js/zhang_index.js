@@ -347,6 +347,30 @@
     zhang_play();
   }
 
+  // ===== 首页数据速览（接口真实总数） =====
+  async function zhang_loadCounts() {
+    const zhang_items = [
+      ['zhang_stat_guide', '/api/guide/list?page=1&size=1'],
+      ['zhang_stat_news', '/api/news/list?page=1&size=1'],
+      ['zhang_stat_gallery', '/api/gallery/list?page=1&size=1']
+    ];
+
+    await Promise.all(zhang_items.map(async (zhang_item) => {
+      const zhang_el = document.getElementById(zhang_item[0]);
+      if (!zhang_el) return;
+      try {
+        const zhang_response = await fetch(zhang_apiBase + zhang_item[1]);
+        const zhang_result = await zhang_response.json();
+        console.log('[接口] GET ' + zhang_item[1] + ' 返回：', zhang_result);
+        if (zhang_result.code === 0 && zhang_result.data) {
+          zhang_el.textContent = zhang_result.data.total;
+        }
+      } catch (zhang_err) {
+        console.error('[首页] 数据速览加载失败：', zhang_err);
+      }
+    }));
+  }
+
   // ===== 初始化 =====
   function zhang_init() {
     zhang_resize();
@@ -379,6 +403,7 @@
     zhang_loadSiteInfo();
     zhang_loadGuides();
     zhang_loadScore();
+    zhang_loadCounts();
     zhang_initCarousel();
   }
 

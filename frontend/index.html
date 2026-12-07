@@ -33,21 +33,43 @@
         <a href="preparedness.html">应急准备</a>
         <a href="profile.html">我的</a>
       </nav>
+      <a class="zhang_admin_entry" href="admin/index.html" title="进入后台管理（需管理员账号）">
+        <span class="zhang_iconfont zhang_icon_database" aria-hidden="true"></span>管理端
+      </a>
       <div class="zhang_head_user" id="zhang_head_user"></div>
     </header>
 
     <main class="zhang_main">
       <section class="zhang_hero zhang_home_hero" aria-label="项目简介">
-        <span class="zhang_tag">项目类别 · 自选</span>
-        <h1 class="zhang_hero_title">安立方 · 应急防灾科普交互页面</h1>
+        <span class="zhang_tag">安立方 · 应急防灾科普交互页面</span>
+        <h1 class="zhang_hero_title">把「知道」变成「准备好」</h1>
         <p class="zhang_hero_sub">
-          从「看得懂」到「做得对」：用科普文章、图文卡片、AI 物资参谋与五维安立方指数，
+          用科普文章、图文卡片、AI 物资参谋与五维安立方指数，
           把家庭应急准备拆成每天都能完成的小事。
         </p>
         <div class="zhang_hero_actions">
           <a class="zhang_btn zhang_btn_primary" href="list.html">开始阅读科普</a>
           <a class="zhang_btn zhang_btn_cyan" href="preparedness.html">生成我的应急清单</a>
           <a class="zhang_btn" href="profile.html">查看我的安立方指数</a>
+          <a class="zhang_btn zhang_btn_admin" href="admin/index.html">管理端入口 →</a>
+        </div>
+        <div class="zhang_home_stats" aria-label="平台数据速览">
+          <div class="zhang_home_stat">
+            <strong id="zhang_stat_guide">—</strong>
+            <span>篇应急科普</span>
+          </div>
+          <div class="zhang_home_stat">
+            <strong id="zhang_stat_news">—</strong>
+            <span>条科技资讯</span>
+          </div>
+          <div class="zhang_home_stat">
+            <strong id="zhang_stat_gallery">—</strong>
+            <span>组科普图文</span>
+          </div>
+          <div class="zhang_home_stat zhang_home_stat_admin">
+            <strong>3</strong>
+            <span>个后台管理实体</span>
+          </div>
         </div>
       </section>
 
@@ -208,8 +230,16 @@
             <span class="zhang_nav_arrow" aria-hidden="true">→</span>
           </a>
 
-          <a class="zhang_nav_card" href="login.html">
+          <a class="zhang_nav_card zhang_nav_card_admin" href="admin/index.html">
             <span class="zhang_nav_index">07</span>
+            <span class="zhang_iconfont zhang_icon_database zhang_nav_icon" aria-hidden="true"></span>
+            <h3 class="zhang_nav_name">管理端</h3>
+            <p class="zhang_nav_desc">仪表盘、资讯 / 科普 / 用户三实体管理，管理员登录后进入</p>
+            <span class="zhang_nav_arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zhang_nav_card" href="login.html">
+            <span class="zhang_nav_index">08</span>
             <span class="zhang_iconfont zhang_icon_eye zhang_nav_icon" aria-hidden="true"></span>
             <h3 class="zhang_nav_name">登录</h3>
             <p class="zhang_nav_desc">Canvas 图形验证码、表单正则校验、登录态保持与回跳</p>
@@ -217,7 +247,7 @@
           </a>
 
           <a class="zhang_nav_card" href="register.html">
-            <span class="zhang_nav_index">08</span>
+            <span class="zhang_nav_index">09</span>
             <span class="zhang_iconfont zhang_icon_shield zhang_nav_icon" aria-hidden="true"></span>
             <h3 class="zhang_nav_name">注册</h3>
             <p class="zhang_nav_desc">用户名与手机号正则校验、密码强度提示、bcrypt 加密入库</p>
@@ -225,7 +255,7 @@
           </a>
 
           <a class="zhang_nav_card" href="database.html">
-            <span class="zhang_nav_index">09</span>
+            <span class="zhang_nav_index">10</span>
             <span class="zhang_iconfont zhang_icon_database zhang_nav_icon" aria-hidden="true"></span>
             <h3 class="zhang_nav_name">连接数据库</h3>
             <p class="zhang_nav_desc">输入 MySQL 账号密码，测试数据库连接并查看结果提示</p>
